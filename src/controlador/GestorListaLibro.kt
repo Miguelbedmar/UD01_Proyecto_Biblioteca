@@ -4,14 +4,41 @@ import modelo.FuncionesBiblioteca
 import modelo.Libro
 import modelo.Prestamo
 import modelo.Usuario
-
+import showMessage
 class GestorListaLibro: FuncionesBiblioteca {
     override fun registrarLibro(libros: MutableList<Libro>) {
-        TODO("Not yet implemented")
+    try {
+
+
+        print("Introduce el titulo del Libro\n : ")
+        val titulo = readln().trim()
+        print("Introduce el autor del Libro\n : ")
+        val autor = readln().trim()
+
+        val libro = Libro(titulo = titulo, autor = autor)
+        libros.add(libro)
+        print("Se ha registrado el libro correctamente ")
+    }catch (e: IllegalArgumentException){
+        showMessage("Error! inesperado durante el registro del libro ")
+
+    }
     }
 
     override fun registrarUsuario(usuarios: MutableList<Usuario>) {
-        TODO("Not yet implemented")
+        try {
+
+            // Pedimos el nombre y apellido del alumno
+            print("Introduce el apellido del Alumno\n : ")
+            val nombre = readln().trim()
+            print("Introduce el apellido del Alumno\n : ")
+            val apellido = readln().trim()
+
+            usuarios.add(Usuario(nombre = nombre, apellidos =  apellido))  // Añadimos a la lista el registro
+            println("Se ha registrado el Usuario correctamente")
+
+        }catch (e: IllegalArgumentException){
+            showMessage("Error! inesperado durante el registro del usuario ")
+        }
     }
 
     override fun listarLibros(libros: List<Libro>) {

@@ -3,11 +3,11 @@ package modelo
 import  RESET
 import  ROJO
 import java.time.LocalDateTime
-import java.util.Date
+import java.time.LocalTime
 
 
 data class Libro(
-    val id: Int ,
+    val id: Int = nextIdLibro++ ,
     val titulo: String,
     val autor: String,
     var disponible: Boolean = true
@@ -17,7 +17,11 @@ data class Libro(
     init {
         require(titulo.isNotBlank()) { "${ROJO} El titulo no puede estar vacio $RESET" }
         require(autor.isNotBlank()) { "${ROJO} El autor no puede estar vacio $RESET" }
-        require(!disponible) { "${ROJO} Libro no disponible $RESET" }
+        require(disponible) { "${ROJO} Libro no disponible $RESET" }
+    }
+
+    companion object {
+        private  var nextIdLibro =1
     }
 
 
@@ -26,13 +30,17 @@ data class Libro(
 }
 
 data class Usuario(
-    val id: Int,
+    val id: Int = nextIdUsuario++,
     val nombre: String,
     val apellidos: String
 ) {
     init {
         require(nombre.isNotBlank()){"${ROJO} el nombre no puede estar vacio $RESET"}
         require(apellidos.isNotBlank()){"${ROJO} el apellido no puede estar vacio $RESET"}
+
+    }
+    companion object {
+        private  var nextIdUsuario =1
 
     }
 
@@ -42,13 +50,11 @@ data class Usuario(
 data class Prestamo(
     val idLibro: Int,
     val idUsuario: Int,
-    val fechaPrestamo: String =fechaHoy.toString(),
+    val fechaPrestamo: String = LocalTime.now().toString(),
     var devuelto: Boolean = false
 ){
     /** Constructos que permite definir propiedades  nivel de clase y funciones  */
-    companion object{
-        private var fechaHoy = LocalDateTime.now()
-    }
+
     init {
         require(!devuelto) { "EL libro con id   $idLibro Ha sido devuelto por el usuario con id $idUsuario  " }
     }

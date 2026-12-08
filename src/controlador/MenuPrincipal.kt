@@ -4,9 +4,9 @@ import  ROJO
 import  RESET
 import java.util.Scanner
 import java.util.Locale
-val sc = Scanner(System.`in`).useLocale(Locale.US)
 import showMessage
 
+val sc: Scanner = Scanner(System.`in`).useLocale(Locale.US)
 
 fun menuPrincipal() {
     var salir = false
