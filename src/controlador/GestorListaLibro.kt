@@ -44,18 +44,23 @@ class GestorListaLibro : FuncionesBiblioteca {
 
     override fun listarLibros(libros: List<Libro>) {
         if (libros.isEmpty()) {
-            showMessage("Error! Lista vacia")
+            showMessage("Error! No hay libros registrados")
             return
         }
-        libros.forEachIndexed { index, libro -> println("${index + 1} .${libro.id} - ${libro.titulo} - ${libro.autor}") }
+        libros.forEach { libro ->
+            val estado = if (libro.disponible) "Disponible" else "Prestado"
+            println("[${libro.id}] ${libro.titulo} - ${libro.autor} ($estado)")
+        }
     }
 
     override fun listarUsuarios(usuarios: List<Usuario>) {
         if (usuarios.isEmpty()) {
-            showMessage("Error! Lista vacia")
+            showMessage("Error! No hay usuarios registrados")
             return
         }
-        usuarios.forEachIndexed { index, usuario -> println("${index + 1} .${usuario.id} - ${usuario.nombre}- ${usuario.apellidos}") }
+        usuarios.forEach { usuario ->
+            println("[${usuario.id}] ${usuario.nombre} ${usuario.apellidos}")
+        }
     }
 
     override fun realizarPrestamo(
