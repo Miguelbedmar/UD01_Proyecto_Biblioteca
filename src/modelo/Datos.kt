@@ -1,20 +1,28 @@
 package modelo
-
+/**Importamos los colores personalizados del anterior proyecto y los reutilizamos como una libreria*/
 import  RESET
 import  ROJO
+import java.time.LocalDateTime
+import java.util.Date
+
 
 data class Libro(
-    val id: Int,
+    val id: Int ,
     val titulo: String,
     val autor: String,
     var disponible: Boolean = true
 ) {
+    /**Bloque init de la data class Alumno donde es el propio alumno quien realiza las comprobaciones
+    de  si el nombre no está vacio , apellido y nota se encuentra en un intervalo ***/
     init {
-        require(id > 1) { "El id no puede ser menor que uno" }
         require(titulo.isNotBlank()) { "${ROJO} El titulo no puede estar vacio $RESET" }
         require(autor.isNotBlank()) { "${ROJO} El autor no puede estar vacio $RESET" }
         require(!disponible) { "${ROJO} Libro no disponible $RESET" }
     }
+
+
+
+
 }
 
 data class Usuario(
@@ -27,14 +35,24 @@ data class Usuario(
         require(apellidos.isNotBlank()){"${ROJO} el apellido no puede estar vacio $RESET"}
 
     }
+
+
 }
 
 data class Prestamo(
     val idLibro: Int,
     val idUsuario: Int,
-    val fechaPrestamo: String,
+    val fechaPrestamo: String =fechaHoy.toString(),
     var devuelto: Boolean = false
-)
+){
+    /** Constructos que permite definir propiedades  nivel de clase y funciones  */
+    companion object{
+        private var fechaHoy = LocalDateTime.now()
+    }
+    init {
+        require(!devuelto) { "EL libro con id   $idLibro Ha sido devuelto por el usuario con id $idUsuario  " }
+    }
+}
 
 interface FuncionesBiblioteca {
     fun registrarLibro(libros: MutableList<Libro>)
