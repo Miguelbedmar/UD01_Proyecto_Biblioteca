@@ -15,7 +15,7 @@ El sistema utiliza listas mutables de `Libro`, `Usuario` y `Prestamo`. Cada una 
 - Reutilizar código que cubra tareas repetitivas.
 
 ## 🏗️ Estructura de proyecto.
-
+````
 UD01_Proyecto_Biblioteca/
 └── src/
 ├── controlador/
@@ -25,7 +25,7 @@ UD01_Proyecto_Biblioteca/
 │   └── Main.kt
 └── modelo/
 └── Datos.kt
-
+````
 ## 👩‍💻 Tecnologías.
 
 - Kotlin: lenguaje principal de la aplicación.
