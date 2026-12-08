@@ -62,7 +62,29 @@ class GestorListaLibro: FuncionesBiblioteca {
         usuarios: List<Usuario>,
         prestamos: MutableList<Prestamo>
     ) {
-        TODO("Not yet implemented")
+       val disponibilidad = libros.filter { it.disponible }
+        if( usuarios.isEmpty() ) {
+            showMessage("Error! Lista usuario vacia")
+            return
+        }
+        if ( libros.isEmpty() ) {
+            showMessage("Error! Lista libro vacia")
+            return
+        }
+
+        usuarios.forEachIndexed { index, usuario -> println("${index +1} .${usuario.id} - ${usuario.nombre}- ${usuario.apellidos}") }
+        println("Elige un usuario\n:")
+        val usuario = leerIndice(usuarios.size)?.let { usuarios[it] } ?: return showMessage("Error! inesperado usuario no valido ")
+
+
+        disponibilidad.forEachIndexed { index, libro -> println("${index +1 } .${libro.id} - ${libro.titulo} - ${libro.autor}") }
+        println("Selecciona un libro \n:")
+        val libro = leerIndice(libros.size)?.let { disponibilidad[it] }?: return showMessage("Error! inesperado libro no valido ")
+
+
+       prestamos.add(Prestamo(idLibro = libro.id, idUsuario = usuario.id))
+        libro.disponible=false
+        println("Prestamo realizado a : '${libro.titulo}' para '${usuario.nombre}' correctamente")
     }
 
     override fun devolverLibro(
@@ -107,5 +129,11 @@ class GestorListaLibro: FuncionesBiblioteca {
             }
         }
 
+    }
+
+    /**FUNCION AUXILIAR*/
+    private  fun leerIndice(tamanio: Int): Int?{
+        val indice = (readln().trim().toIntOrNull() ?:return null)-1
+        return if (indice in 0 until tamanio) indice else null
     }
 }
