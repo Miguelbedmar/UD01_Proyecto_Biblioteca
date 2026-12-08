@@ -5,40 +5,40 @@ import modelo.Libro
 import modelo.Prestamo
 import modelo.Usuario
 import showMessage
-
+var controlBucle =true
 class GestorListaLibro : FuncionesBiblioteca {
     override fun registrarLibro(libros: MutableList<Libro>) {
-        try {
+
+           try {
+               print("Introduce el titulo del Libro\n : ")
+               val titulo = readln().trim()
+               print("Introduce el autor del Libro\n : ")
+               val autor = readln().trim()
 
 
-            print("Introduce el titulo del Libro\n : ")
-            val titulo = readln().trim()
-            print("Introduce el autor del Libro\n : ")
-            val autor = readln().trim()
+               val libro = Libro(titulo = titulo, autor = autor)
+               libros.add(libro)
+               print("Se ha registrado el libro correctamente\n ")
+               controlBucle=false
+           } catch (e: IllegalArgumentException) {
+               showMessage("Error! ${e.message} ")           }
+       }
 
-            val libro = Libro(titulo = titulo, autor = autor)
-            libros.add(libro)
-            print("Se ha registrado el libro correctamente ")
-        } catch (e: IllegalArgumentException) {
-            showMessage("Error! inesperado durante el registro del libro ")
-
-        }
-    }
 
     override fun registrarUsuario(usuarios: MutableList<Usuario>) {
         try {
 
-            // Pedimos el nombre y apellido del alumno
-            print("Introduce el apellido del Alumno\n : ")
+            // Pedimos el nombre y apellido del usuario
+            print("Introduce el nombre del usuario\n : ")
             val nombre = readln().trim()
-            print("Introduce el apellido del Alumno\n : ")
+            print("Introduce el apellido del usuario\n : ")
             val apellido = readln().trim()
 
             usuarios.add(Usuario(nombre = nombre, apellidos = apellido))  // Añadimos a la lista el registro
-            println("Se ha registrado el Usuario correctamente")
+            println("Se ha registrado el Usuario correctamente\n")
 
         } catch (e: IllegalArgumentException) {
-            showMessage("Error! inesperado durante el registro del usuario ")
+            showMessage("Error! ${e.message} ")
         }
     }
 
@@ -68,21 +68,23 @@ class GestorListaLibro : FuncionesBiblioteca {
             showMessage("Error! Lista usuario vacia")
             return
         }
-        if (libros.isEmpty()) {
-            showMessage("Error! Lista libro vacia")
+        if (disponibilidad.isEmpty()) {
+            showMessage("Error! No hay libros disponible")
             return
         }
 
-        usuarios.forEachIndexed { index, usuario -> println("${index + 1} .${usuario.id} - ${usuario.nombre}- ${usuario.apellidos}") }
-        println("Elige un usuario\n:")
-        val usuario = leerIndice(usuarios.size)?.let { usuarios[it] }
-            ?: return showMessage("Error! inesperado usuario no valido ")
+        usuarios.forEach { println("[${it.id}] ${it.nombre} ${it.apellidos}") }
+        print("Introduce el id del usuario\n : ")
+        val usuario = readln().trim().toIntOrNull()
+            ?.let { id -> usuarios.find { it.id == id } }
+            ?: return showMessage("Error! Usuario no válido")
 
 
-        disponibilidad.forEachIndexed { index, libro -> println("${index + 1} .${libro.id} - ${libro.titulo} - ${libro.autor}") }
-        println("Selecciona un libro \n:")
-        val libro = leerIndice(libros.size)?.let { disponibilidad[it] }
-            ?: return showMessage("Error! inesperado libro no valido ")
+        disponibilidad.forEach { println("[${it.id}] ${it.titulo} - ${it.autor}") }
+        print("Introduce el id del libro\n : ")
+        val libro = readln().trim().toIntOrNull()
+            ?.let { id -> disponibilidad.find { it.id == id } }
+            ?: return showMessage("Error! Libro no válido")
 
 
         prestamos.add(Prestamo(idLibro = libro.id, idUsuario = usuario.id))
@@ -99,13 +101,13 @@ class GestorListaLibro : FuncionesBiblioteca {
             return showMessage(" No hay prestamos activos actualmente")
         }
 
-        prestamoActivo.forEachIndexed { it, prestamo ->
+        prestamoActivo.forEachIndexed { index, prestamo ->
             val tituloLibro = libros.find { it.id == prestamo.idLibro }?.titulo ?: "Libro desconocido"
-            println("${it+1}.$tituloLibro (usuario ${prestamo.idUsuario})")
+            println("${index+1}.$tituloLibro (usuario ${prestamo.idUsuario})")
         }
         print("Elige libro a devolver \n :")
         val prestamoDevolver=leerIndice(libros.size)?.let { prestamoActivo[it]} ?: return showMessage("Error! al efectuar la devolucion")
-        
+
         prestamoDevolver.devuelto = true
         libros.find { it.id == prestamoDevolver.idLibro }?.disponible = true
         println("Se ha devuelto el libro correctamente")
@@ -141,17 +143,17 @@ class GestorListaLibro : FuncionesBiblioteca {
         println("Introduce el metodo de busqueda del libro  (titulo, autor) ")
         val libroBuscado = readln().trim() // Lee el alumno  ya sea por nombre o por apellido
 
-        if (libroBuscado.isEmpty()) { // Comprobamos el nombre o apellido no este vacio
-            showMessage("Error! el alumno no puede estar vacio")
+        if (libroBuscado.isEmpty()) { // Comprobamos que el titulo o autor no esten vacios
+            showMessage("Error! el libro no puede estar vacio")
             return
         }
         val libroEncontrado = libros.filter {
-            /** Realizamos un filtro por nombre o apellido en donde se mostrara el resultado de manera dinamica**/
+            /** Realizamos un filtro por titulo o autor en donde se mostrara el resultado de manera dinamica**/
             it.titulo.contains(libroBuscado, ignoreCase = true) ||
                     it.autor.contains(libroBuscado, ignoreCase = true)
         }
         if (libroEncontrado.isEmpty()) { // En el caso de fallar en la busqueda se imprime un mensaje
-            showMessage("Error!  no se ha encontrado ningun alumno ")
+            showMessage("No se ha encontrado ningun libro ")
         } else {
             libroEncontrado.forEach { libro ->
                 val estadoLibro = if (libro.disponible) "Disponible" else "Prestado"
@@ -167,4 +169,6 @@ class GestorListaLibro : FuncionesBiblioteca {
         val indice = (readln().trim().toIntOrNull() ?: return null) - 1
         return if (indice in 0 until tamanio) indice else null
     }
+
+
 }

@@ -2,7 +2,7 @@ package modelo
 /**Importamos los colores personalizados del anterior proyecto y los reutilizamos como una libreria*/
 import  RESET
 import  ROJO
-import java.time.LocalDateTime
+import java.time.LocalDate
 import java.time.LocalTime
 
 
@@ -12,20 +12,16 @@ data class Libro(
     val autor: String,
     var disponible: Boolean = true
 ) {
-    /**Bloque init de la data class Alumno donde es el propio alumno quien realiza las comprobaciones
-    de  si el nombre no está vacio , apellido y nota se encuentra en un intervalo ***/
-    init {
+
+    init {/**Bloque init de la data class Alumno donde es el propio alumno quien realiza las comprobaciones
+    de  si el nombre no está vacio , apellido y nota se encuentra en un intervalo **/
         require(titulo.isNotBlank()) { "${ROJO} El titulo no puede estar vacio $RESET" }
         require(autor.isNotBlank()) { "${ROJO} El autor no puede estar vacio $RESET" }
-        require(disponible) { "${ROJO} Libro no disponible $RESET" }
     }
 
     companion object {
         private  var nextIdLibro =1
     }
-
-
-
 
 }
 
@@ -39,25 +35,19 @@ data class Usuario(
         require(apellidos.isNotBlank()){"${ROJO} el apellido no puede estar vacio $RESET"}
 
     }
-    companion object {
-        private  var nextIdUsuario =1
+    companion object {    /** Constructos que permite definir propiedades  nivel de clase y funciones  */
+
+    private  var nextIdUsuario =1
 
     }
-
-
 }
 
 data class Prestamo(
     val idLibro: Int,
     val idUsuario: Int,
-    val fechaPrestamo: String = LocalTime.now().toString(),
+    val fechaPrestamo: String = LocalDate.now().toString(),
     var devuelto: Boolean = false
 ){
-    /** Constructos que permite definir propiedades  nivel de clase y funciones  */
-
-    init {
-        require(!devuelto) { "EL libro con id   $idLibro Ha sido devuelto por el usuario con id $idUsuario  " }
-    }
 }
 
 interface FuncionesBiblioteca {
