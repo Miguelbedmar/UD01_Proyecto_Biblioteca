@@ -81,6 +81,31 @@ class GestorListaLibro: FuncionesBiblioteca {
     }
 
     override fun buscarLibro(libros: List<Libro>) {
-        TODO("Not yet implemented")
+        if(libros.isEmpty()){ // Comprueba si la lista esta vacia
+            showMessage("Error!  lista de libros   vacia ")
+            return
+        }
+        println("Introduce el metodo de busqueda del libro  (titulo, autor) ")
+        val libroBuscado = readln().trim() // Lee el alumno  ya sea por nombre o por apellido
+
+        if(libroBuscado.isEmpty()){ // Comprobamos el nombre o apellido no este vacio
+            showMessage("Error! el alumno no puede estar vacio")
+            return
+        }
+        val libroEncontrado = libros.filter {
+            /** Realizamos un filtro por nombre o apellido en donde se mostrara el resultado de manera dinamica**/
+            it.titulo.contains(libroBuscado,ignoreCase = true) ||
+                    it.autor.contains(libroBuscado,ignoreCase = true)
+        }
+        if( libroEncontrado.isEmpty()){ // En el caso de fallar en la busqueda se imprime un mensaje
+            showMessage("Error!  no se ha encontrado ningun alumno ")
+        }else{
+            libroEncontrado.forEach { libro ->
+                val estadoLibro = if(libro.disponible) "Disponible" else "Prestado"
+                println("[${libro.id}] - [${libro.titulo}] - [${libro.autor}] - [$estadoLibro]")
+
+            }
+        }
+
     }
 }
