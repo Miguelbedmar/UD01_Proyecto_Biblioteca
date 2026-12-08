@@ -99,7 +99,18 @@ class GestorListaLibro: FuncionesBiblioteca {
         usuarios: List<Usuario>,
         prestamos: List<Prestamo>
     ) {
-        TODO("Not yet implemented")
+        val prestamoActivo = prestamos.filter { !it.devuelto}
+        if ( prestamoActivo.isEmpty() ) {
+            return showMessage(" No hay prestamos activos actualmente")
+        }
+        prestamoActivo.forEach { prestamo ->
+            val libro =libros.find { it.id == prestamo.idLibro}
+            val usuario = usuarios.find { it.id == prestamo.idUsuario }
+
+            println("'${libro?.titulo ?:"?"}' -> '${usuario?.nombre ?:"?"}' ${usuario?.apellidos ?:"?"}" +
+                    "desde ${prestamo.fechaPrestamo}")
+        }
+
     }
 
     override fun buscarLibro(libros: List<Libro>) {
