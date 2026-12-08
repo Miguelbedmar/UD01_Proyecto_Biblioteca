@@ -42,11 +42,19 @@ class GestorListaLibro: FuncionesBiblioteca {
     }
 
     override fun listarLibros(libros: List<Libro>) {
-        TODO("Not yet implemented")
+        if (libros.isEmpty()) {
+            showMessage("Error! Lista vacia")
+            return
+        }
+        libros.forEachIndexed { index, libro -> println("${index +1 } .${libro.id} - ${libro.titulo} - ${libro.autor}") }
     }
 
     override fun listarUsuarios(usuarios: List<Usuario>) {
-        TODO("Not yet implemented")
+        if(usuarios.isEmpty()) {
+            showMessage("Error! Lista vacia")
+            return
+        }
+        usuarios.forEachIndexed { index, usuario -> println("${index +1} .${usuario.id} - ${usuario.nombre}- ${usuario.apellidos}") }
     }
 
     override fun realizarPrestamo(
